@@ -879,7 +879,7 @@
       document.body.classList.toggle('nav-light', !!under && under.getAttribute('data-tone') === 'light');
       var id = cur ? cur.id : '';
       if (id === 'catalogo') { id = 'prodotti'; }
-      links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + id); });
+      links.forEach(function (a) { if (!a.hasAttribute('aria-current')) { a.classList.toggle('on', a.getAttribute('href') === '#' + id); } });
       var max = document.documentElement.scrollHeight - window.innerHeight;
       if (bar) { bar.style.transform = 'scaleX(' + (max > 0 ? clamp(window.scrollY / max, 0, 1) : 0).toFixed(4) + ')'; }
       var y = window.scrollY;
@@ -1174,6 +1174,36 @@
     }
   }
 
+  /* ---------- Diario: show the timeline of one product ---------- */
+  function Diary() {
+    var bar = $('dFilter'), log = $('dLog');
+    if (!bar || !log) { return; }
+    var rows = Array.prototype.slice.call(log.children);
+    var count = $('dCount');
+    if (count) { count.textContent = rows.filter(function (li) { return li.classList.contains('log-item'); }).length; }
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) { return; }
+      var f = b.getAttribute('data-f');
+      Array.prototype.forEach.call(bar.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var shown = 0;
+      rows.forEach(function (li) {
+        if (li.classList.contains('log-item')) {
+          li.hidden = !!f && li.getAttribute('data-p') !== f;
+          if (!li.hidden) { shown++; }
+        }
+      });
+      // A month stays only if one of its updates is shown.
+      rows.forEach(function (li, i) {
+        if (!li.classList.contains('log-month')) { return; }
+        var any = false;
+        for (var j = i + 1; j < rows.length && !rows[j].classList.contains('log-month'); j++) { if (!rows[j].hidden) { any = true; } }
+        li.hidden = !any;
+      });
+      $('dEmpty').hidden = shown > 0;
+    });
+  }
+
   safe(Loader);
   safe(Brand);
   safe(Cards);
@@ -1195,4 +1225,5 @@
   safe(Tiles);
   safe(Stats);
   safe(Giant);
+  safe(Diary);
 })();
