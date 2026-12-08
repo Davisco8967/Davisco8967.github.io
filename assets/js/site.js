@@ -1174,7 +1174,7 @@
     }
   }
 
-  /* ---------- Diario: show the timeline of one product ---------- */
+  /* ---------- Blog: show the timeline of one product ---------- */
   function Diary() {
     var bar = $('dFilter'), log = $('dLog');
     if (!bar || !log) { return; }
