@@ -1,7 +1,7 @@
 # M&S Labs
 
-Il sito di **M&S Labs**, lo studio di **Denver Manalili** e **Davide Scozzi**.
-Facciamo simulatori per imparare l'informatica:
+Il sito di **M&S Labs**, lo studio di software di **Denver Manalili** e
+**Davide Scozzi**. I programmi pubblicati finora:
 
 - **TASM2**: IDE e simulatore per l'Assembly 8086 ([sito](https://davisco8967.github.io/tasm2/))
 - **TMS2**: simulatore di macchine di Turing ([sito](https://davisco8967.github.io/Turing-Machine-Simulator-2/))
@@ -26,10 +26,16 @@ Il nuovo prodotto compare da solo in tutti i punti del sito:
 - una scheda nella sezione Prodotti;
 - una riga nel catalogo;
 - un link in fondo alla pagina;
-- una voce nella striscia che scorre;
-- i suoi due colori nei puntini del logo.
+- una voce nella striscia che scorre, insieme alle sue piattaforme;
+- le sue piattaforme nel riquadro "Dove serve";
+- i suoi due colori nei puntini del logo, e un bottone sotto il logo che lo
+  colora solo con i suoi.
 
-Con `status: 'soon'` diventa una scheda "In lavorazione", senza link.
+Tutti i link di un prodotto portano al suo sito (`links.site`). Il link al
+codice (`links.code`) serve solo per "Segnala un problema".
+
+Con `status: 'soon'` il prodotto non ha una scheda: compare solo, con nome e
+descrizione breve, nella riga "In lavorazione".
 
 ## Struttura
 

@@ -3,19 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>M&amp;S Labs · Software per vedere come ragiona una macchina</title>
-  <meta name="description" content="M&amp;S Labs è il piccolo studio di Denver Manalili e Davide Scozzi. Facciamo simulatori per imparare l'informatica: TASM2 per l'Assembly 8086 e TMS2 per le macchine di Turing.">
+  <title>M&amp;S Labs · Studio di software</title>
+  <meta name="description" content="M&amp;S Labs è lo studio di software di Denver Manalili e Davide Scozzi. I nostri programmi: TASM2, per l'Assembly 8086, e TMS2, per le macchine di Turing. Altri sono in lavorazione.">
   <meta name="theme-color" content="#0A0A0B">
   <meta property="og:type" content="website">
   <meta property="og:title" content="M&amp;S Labs">
-  <meta property="og:description" content="Software per vedere come ragiona una macchina. Simulatori per la scuola, gratis e nel browser.">
+  <meta property="og:description" content="Lo studio di software di Denver Manalili e Davide Scozzi.">
   <meta property="og:image" content="assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
-  <script>document.documentElement.className = 'js';</script>
+  <script>
+    (function () {
+      var c = 'js';
+      try {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('ms-intro')) { c += ' intro'; }
+      } catch (e) {}
+      document.documentElement.className = c;
+    })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -26,9 +34,14 @@
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
     <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.3-3.3-1.3-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 4.9 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2Z"/></symbol>
-    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.2" r="1.2" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   </svg>
+
+  <!-- Intro, only on the first visit of a session -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-dots"><i></i><i></i><i></i><i></i></div>
+    <div class="loader-row"><span class="loader-word">M<em>&amp;</em>S Labs</span><span class="loader-count" id="loaderCount">000</span></div>
+  </div>
 
   <!-- Navigation -->
   <nav class="nav" id="nav" aria-label="Principale">
@@ -40,10 +53,10 @@
       <div class="nav-links">
         <a href="#studio" data-scramble>Studio</a>
         <a href="#prodotti" data-scramble>Prodotti</a>
-        <a href="#metodo" data-scramble>Metodo</a>
+        <a href="#metodo" data-scramble>Come lavoriamo</a>
         <a href="#noi" data-scramble>Chi siamo</a>
       </div>
-      <a class="nav-cta" href="#contatti"><span class="live" aria-hidden="true"></span><span><span class="js-count">2</span> prodotti online</span></a>
+      <a class="nav-cta" href="#prodotti"><span class="live" aria-hidden="true"></span><span><span class="js-count">2</span> prodotti online</span></a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
       <div class="nav-progress" aria-hidden="true"><i id="navProgress"></i></div>
     </div>
@@ -53,7 +66,7 @@
     <div class="menu-inner">
       <a href="#studio"><span>01</span>Studio</a>
       <a href="#prodotti"><span>02</span>Prodotti</a>
-      <a href="#metodo"><span>03</span>Metodo</a>
+      <a href="#metodo"><span>03</span>Come lavoriamo</a>
       <a href="#noi"><span>04</span>Chi siamo</a>
       <a href="#contatti"><span>05</span>Contatti</a>
     </div>
@@ -68,9 +81,9 @@
       <div class="mark-slot" id="markSlot" aria-hidden="true"></div>
       <h1 class="sr">M&amp;S Labs</h1>
       <div class="hero-text">
-        <p class="hero-title" data-split><span>Software per vedere</span> <span><em>come ragiona</em> una macchina.</span></p>
+        <p class="hero-title" data-split><span>Uno studio di software,</span> <span><em>in due.</em></span></p>
         <div class="hero-side">
-          <p class="hero-lead">Siamo Denver e Davide. Facciamo simulatori per imparare l'informatica: scrivi un programma e lo guardi lavorare, un passo alla volta.</p>
+          <p class="hero-lead">Siamo Denver Manalili e Davide Scozzi. Abbiamo cominciato con due programmi per la scuola e adesso lavoriamo anche ad altro.</p>
           <div class="hero-cta">
             <a class="btn btn-light" href="#prodotti" data-magnetic><span>Vedi i prodotti</span><svg><use href="#i-down"/></svg></a>
             <a class="btn btn-ghost" href="#noi" data-magnetic><span>Chi siamo</span></a>
@@ -78,22 +91,22 @@
         </div>
       </div>
     </div>
-    <div class="hero-bar wrap" aria-hidden="true">
-      <span class="readout">x <b id="rx">000</b> · y <b id="ry">000</b> · <b id="rn">0</b> punti</span>
-      <span class="hero-note">I puntini del logo hanno i colori dei nostri prodotti<span class="swatches" id="swatches"></span></span>
-      <span class="scroll-cue">Scorri <i></i></span>
+    <div class="hero-bar wrap">
+      <span class="readout" aria-hidden="true">x <b id="rx">000</b> · y <b id="ry">000</b> · <b id="rn">0</b> punti</span>
+      <span class="hero-note"><span>Il logo ha i colori dei nostri prodotti</span><span class="pchips" id="pchips"></span></span>
+      <span class="scroll-cue" aria-hidden="true">Scorri <i></i></span>
     </div>
   </header>
 
   <main id="contenuto">
-    <!-- Ticker -->
+    <!-- Ticker: product names and the platforms we have shipped on -->
     <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 
     <!-- Studio -->
     <section class="studio section" id="studio" data-tone="dark">
       <div class="wrap">
         <p class="label" data-decode>(01) Lo studio</p>
-        <p class="words" id="words">Abbiamo cominciato a scuola. Volevamo capire davvero quello che studiavamo, e il modo più semplice era vederlo funzionare. Così abbiamo scritto un simulatore, poi un altro. Ogni prodotto M&amp;S fa una cosa sola: ti fa vedere cosa succede dentro la macchina, <em>un passo alla volta.</em></p>
+        <p class="words" id="words">Abbiamo cominciato a scuola, scrivendo i programmi che ci servivano in classe. Ci è piaciuto e abbiamo continuato. M&amp;S Labs è dove mettiamo tutto quello che costruiamo insieme: oggi due programmi per studiare informatica, <em>domani anche altro.</em></p>
       </div>
     </section>
 
@@ -101,10 +114,17 @@
     <section class="products section" id="prodotti" data-tone="dark" aria-labelledby="prodTitle">
       <div class="wrap section-head">
         <p class="label" data-decode>(02) Prodotti</p>
-        <h2 class="h-xl" id="prodTitle" data-split><span>Quello che</span> <span>abbiamo <em>fatto</em><sup class="count js-count-pad">02</sup></span></h2>
-        <p class="section-lead">Sono gratis e si aprono dal browser, anche sul telefono. Ognuno ha il suo sito, con tutte le istruzioni.</p>
+        <h2 class="h-xl" id="prodTitle" data-split data-weight><span>Quello che</span> <span>abbiamo <em>fatto</em><sup class="count js-count-pad">02</sup></span></h2>
+        <p class="section-lead">Ognuno ha il suo sito, con tutto quello che serve per cominciare.</p>
       </div>
       <div class="stack wrap" id="stack"></div>
+      <div class="wrap">
+        <div class="wip" id="wip" data-reveal>
+          <span class="wip-tag"><span class="live" aria-hidden="true"></span>In lavorazione</span>
+          <p class="wip-text" id="wipText">Altri programmi, e non solo per la scuola. Li mostriamo quando sono pronti.</p>
+          <div class="wip-items" id="wipItems" aria-hidden="true"></div>
+        </div>
+      </div>
       <noscript>
         <ul class="wrap noscript-list">
           <li><a href="https://davisco8967.github.io/tasm2/">TASM2, IDE e simulatore per l'Assembly 8086</a></li>
@@ -118,16 +138,16 @@
       <div class="wrap">
         <div class="cat-head">
           <p class="label" data-decode>(03) Catalogo</p>
-          <h2 class="h-md" id="catTitle">Tutti i prodotti, in una riga ciascuno</h2>
+          <h2 class="h-md" id="catTitle">Tutti i prodotti</h2>
         </div>
         <div class="cat" role="table" aria-label="Catalogo dei prodotti">
           <div class="cat-row cat-th" role="row">
             <span role="columnheader">N.</span>
             <span role="columnheader">Prodotto</span>
             <span role="columnheader">Che cos'è</span>
-            <span role="columnheader">Dove gira</span>
+            <span role="columnheader">Categoria</span>
             <span role="columnheader">Anno</span>
-            <span role="columnheader"><span class="sr">Link</span></span>
+            <span role="columnheader"><span class="sr">Sito</span></span>
           </div>
           <div id="catRows" role="rowgroup"></div>
         </div>
@@ -135,78 +155,73 @@
       <div class="cat-preview" id="catPreview" aria-hidden="true"><img alt=""></div>
     </section>
 
-    <!-- Method -->
+    <!-- How we work (light panel) -->
     <section class="method section" id="metodo" data-tone="light" aria-labelledby="metTitle">
       <div class="wrap">
         <div class="section-head">
-          <p class="label" data-decode>(04) Metodo</p>
-          <h2 class="h-xl" id="metTitle" data-split><span>Poche regole,</span> <span><em>sempre</em> le stesse</span></h2>
+          <p class="label" data-decode>(04) Come lavoriamo</p>
+          <h2 class="h-xl" id="metTitle" data-split data-weight><span>Come</span> <span><em>lavoriamo</em></span></h2>
         </div>
 
+        <article class="ai" id="ai" data-reveal aria-labelledby="aiTitle">
+          <div class="ai-copy">
+            <h3 id="aiTitle">E l'AI?</h3>
+            <p>Sì, la usiamo. Ma le idee sono tutte nostre: cosa fare, come deve funzionare, che aspetto deve avere e quando è pronto lo decidiamo noi.</p>
+            <p>Una parte di TASM2 l'abbiamo programmata quando ancora non usavamo l'AI. Oggi ci aiuta a lavorare in meno tempo e a curare meglio la qualità, e la usiamo con responsabilità.</p>
+            <ul class="ai-split">
+              <li><b>Nostro</b><span>L'idea, il progetto, le scelte, la parola finale.</span></li>
+              <li><b>Con l'aiuto dell'AI</b><span>Una parte del codice, i controlli, le rifiniture.</span></li>
+            </ul>
+          </div>
+          <div class="ai-art" aria-hidden="true">
+            <div class="ai-note">
+              <span class="ai-label">L'idea · nostra</span>
+              <p class="ai-hand" id="aiHand"></p>
+              <span class="ai-who" id="aiWho"></span>
+            </div>
+            <div class="ai-link"><i></i><i></i><i></i></div>
+            <div class="ai-code">
+              <span class="ai-label">Il codice · noi + AI</span>
+              <pre id="aiCode"></pre>
+            </div>
+          </div>
+        </article>
+
         <div class="bento">
-          <article class="tile t-link" data-reveal>
+          <article class="tile t-build" data-reveal>
             <div class="tile-art">
-              <div class="url-bar"><svg><use href="#i-lock"/></svg><span id="urlText"></span><i class="caret"></i></div>
-              <div class="url-pages" id="urlPages"></div>
-            </div>
-            <h3>Si apre con un link</h3>
-            <p>Niente da installare. Funziona sul computer della scuola, sul tuo portatile e sul telefono.</p>
-          </article>
-
-          <article class="tile t-offline" data-reveal>
-            <div class="tile-art">
-              <div class="wifi" id="wifi"><svg><use href="#i-wifi"/></svg><span class="wifi-state" id="wifiState">Online</span></div>
-              <div class="wifi-ok"><span class="ok-dot"></span><span>Il programma gira lo stesso</span></div>
-            </div>
-            <h3>Funziona offline</h3>
-            <p>Dopo la prima apertura la connessione non serve più. Utile quando il wifi della scuola non c'è.</p>
-          </article>
-
-          <article class="tile t-errors" data-reveal>
-            <div class="tile-art">
-              <div class="err-card">
-                <p class="err-src" id="errSrc">mov ax, bl</p>
-                <p class="err-msg" id="errMsg"></p>
-                <p class="err-from" id="errFrom"></p>
+              <div class="build" id="build" data-stage="0">
+                <div class="b-bar"><i></i><i></i><i></i></div>
+                <div class="b-body"><div class="b-side"><i></i><i></i><i></i><i></i></div><div class="b-main"><i class="b-h"></i><i class="b-p"></i><i class="b-p s"></i><i class="b-btn"></i></div><div class="b-card"></div></div>
               </div>
+              <ol class="b-steps" id="buildSteps"><li>Schizzo</li><li>Progetto</li><li>Programma</li></ol>
             </div>
-            <h3>In italiano, errori compresi</h3>
-            <p>Quando qualcosa non va, il messaggio dice cosa e dove, e di solito anche come correggerlo.</p>
+            <h3>Dall'idea al programma</h3>
+            <p>Seguiamo ogni prodotto dall'inizio alla fine: progetto, codice, interfaccia e sito.</p>
           </article>
 
-          <article class="tile t-back" data-reveal>
+          <article class="tile t-plat" data-reveal>
             <div class="tile-art">
-              <div class="mini-tape" id="miniTape" aria-hidden="true"></div>
-              <div class="mini-steps"><span id="miniDir">avanti</span><b id="miniStep">0</b></div>
+              <ul class="plats" id="plats"></ul>
             </div>
-            <h3>Avanti e indietro</h3>
-            <p>In tutti i nostri simulatori puoi tornare indietro di un passo. Se ti perdi, non devi ricominciare da capo.</p>
-          </article>
-
-          <article class="tile t-class" data-reveal>
-            <div class="tile-art">
-              <div class="qr-mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <div class="lim-mini"><span>Aa</span><small>testo grande per la LIM</small></div>
-            </div>
-            <h3>Pensati per la classe</h3>
-            <p>Testo grande per la LIM e programmi condivisi con un QR: l'insegnante li proietta, la classe li apre dal telefono.</p>
+            <h3>Dove serve</h3>
+            <p>Un programma deve girare dove serve a chi lo usa. Finora abbiamo pubblicato su tutte queste piattaforme.</p>
           </article>
 
           <article class="tile t-code" data-reveal>
             <div class="tile-art">
-              <pre class="code-mini" id="codeMini" aria-hidden="true"></pre>
+              <svg class="graph" id="graph" viewBox="0 0 320 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
             </div>
-            <h3>Codice aperto</h3>
-            <p>Tutto il codice è su GitHub: puoi leggerlo, provarlo e segnalarci un problema.</p>
+            <h3>Codice su GitHub</h3>
+            <p>Il codice dei nostri progetti è pubblico: si può leggere, provare e segnalarci un problema.</p>
             <a class="tile-link" href="https://github.com/Davisco8967">github.com/Davisco8967<svg><use href="#i-out"/></svg></a>
           </article>
         </div>
 
         <dl class="stats">
-          <div class="stat" data-reveal><dt>Prodotti</dt><dd><span data-count-to="products">0</span></dd></div>
-          <div class="stat" data-reveal><dt>Per usarli</dt><dd><span data-count-to="0">0</span><small>€</small></dd></div>
-          <div class="stat" data-reveal><dt>Account da creare</dt><dd><span data-count-to="0">0</span></dd></div>
-          <div class="stat" data-reveal><dt>In italiano</dt><dd><span data-count-to="100">0</span><small>%</small></dd></div>
+          <div class="stat" data-reveal><dt>Prodotti online</dt><dd><span data-count-to="products">0</span></dd></div>
+          <div class="stat" data-reveal><dt>Piattaforme</dt><dd><span data-count-to="platforms">0</span></dd></div>
+          <div class="stat" data-reveal><dt>Persone nel team</dt><dd><span data-count-to="2">0</span></dd></div>
         </dl>
       </div>
     </section>
@@ -215,9 +230,9 @@
     <section class="team section" id="noi" data-tone="dark" aria-labelledby="teamTitle">
       <div class="wrap">
         <p class="label" data-decode>(05) Chi siamo</p>
-        <h2 class="h-xl team-title" id="teamTitle" data-split><span><em>M</em>analili</span> <span class="amp">&amp;</span> <span><em>S</em>cozzi</span></h2>
+        <h2 class="h-xl team-title" id="teamTitle" data-split data-weight><span><em>M</em>analili</span> <span class="amp">&amp;</span> <span><em>S</em>cozzi</span></h2>
         <div class="team-grid">
-          <p class="team-lead">M&amp;S sono le nostre iniziali. Siamo due studenti di informatica e i nostri programmi li progettiamo e li scriviamo insieme, dal motore all'interfaccia. Ogni prodotto nasce da qualcosa che ci serviva in classe.</p>
+          <p class="team-lead">M&amp;S sono le nostre iniziali. Siamo due studenti di informatica e tutto quello che trovi qui lo progettiamo e lo scriviamo insieme.</p>
           <div class="people">
             <article class="person" data-reveal style="--c1:#4A93E0;--c2:#2EF2A0">
               <span class="person-mono" aria-hidden="true">DM</span>
@@ -234,16 +249,16 @@
 
     <!-- Contact -->
     <section class="contact section" id="contatti" data-tone="dark" aria-labelledby="ctTitle">
-      <div class="big-marquee" aria-hidden="true"><div class="big-track"><span>Parliamone</span><span>Parliamone</span><span>Parliamone</span><span>Parliamone</span></div></div>
+      <div class="big-marquee" aria-hidden="true"><div class="big-track"><span>Scrivici</span><span>Scrivici</span><span>Scrivici</span><span>Scrivici</span></div></div>
       <div class="wrap contact-grid">
         <div>
           <p class="label" data-decode>(06) Contatti</p>
-          <h2 class="h-lg" id="ctTitle">Hai un'idea per il <em>prossimo</em> prodotto?</h2>
-          <p class="contact-lead">Ci trovi su GitHub. Se hai trovato un errore o ti serve un simulatore che ancora non esiste, apri una segnalazione nel progetto giusto: le leggiamo tutte.</p>
+          <h2 class="h-lg" id="ctTitle">Hai qualcosa da <em>dirci?</em></h2>
+          <p class="contact-lead">Per ora ci trovi su GitHub. Se hai trovato un errore in uno dei nostri programmi, apri una segnalazione nel suo progetto: arriva direttamente a noi.</p>
           <ul class="contact-links" id="contactLinks"></ul>
         </div>
         <a class="orb" href="https://github.com/Davisco8967" data-magnetic data-cursor="Apri">
-          <span class="orb-text">Scrivici<br>su GitHub</span>
+          <span class="orb-text">Il nostro<br>GitHub</span>
           <svg class="orb-arrow"><use href="#i-out"/></svg>
         </a>
       </div>
@@ -254,12 +269,12 @@
     <div class="wrap foot-grid">
       <div class="foot-brand">
         <span class="brand-word big">M<em>&amp;</em>S <span>Labs</span></span>
-        <p>Software per vedere come ragiona una macchina.</p>
+        <p>Lo studio di software di Denver Manalili e Davide Scozzi.</p>
       </div>
       <div class="foot-col"><h4>Prodotti</h4><ul id="footProducts"></ul></div>
       <div class="foot-col"><h4>Studio</h4><ul>
         <li><a href="#studio">Lo studio</a></li>
-        <li><a href="#metodo">Metodo</a></li>
+        <li><a href="#metodo">Come lavoriamo</a></li>
         <li><a href="#noi">Chi siamo</a></li>
         <li><a href="#contatti">Contatti</a></li>
       </ul></div>
@@ -275,7 +290,7 @@
     </div>
     <div class="wrap foot-bottom">
       <p>© <span id="year">2026</span> M&amp;S Labs · Denver Manalili e Davide Scozzi</p>
-      <p>Fatto in Italia, un passo alla volta.</p>
+      <p>Fatto in Italia</p>
     </div>
   </footer>
 
