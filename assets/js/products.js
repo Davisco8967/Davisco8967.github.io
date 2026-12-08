@@ -66,7 +66,7 @@
         platforms: ['Windows', 'macOS', 'Linux', 'Browser', 'Phone', 'VS Code', 'Terminal'],
         features: [
           'Step-by-step execution, backwards too',
-          'Errors explained in plain words, with a hint',
+          'Errors explained in Italian, with a hint',
           "Flowchart of the program"
         ],
         alt: 'TASM2 running a program: registers, flags, code with the current instruction, stack and variables',
