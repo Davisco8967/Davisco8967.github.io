@@ -1,6 +1,6 @@
 # M&S Labs
 
-Il sito di **M&S Labs**, lo studio di software di **Denver Manalili** e
+Il sito di **M&S Labs**, lo studio di software di **Earl Denver Balitaan Manalili** e
 **Davide Scozzi**. I programmi pubblicati finora:
 
 - **TASM2**: IDE e simulatore per l'Assembly 8086 ([sito](https://davisco8967.github.io/tasm2/))

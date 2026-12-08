@@ -310,7 +310,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 /* ---------- Catalogue ---------- */
 .cat-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 40px; }
 .cat-head .label { order: 2; }
-.cat-row { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1.4fr) 70px 46px; gap: 20px; align-items: center; padding: 26px 8px; border-bottom: 1px solid var(--line); text-decoration: none; isolation: isolate; }
+.cat-row { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1.4fr) 124px 46px; gap: 20px; align-items: center; padding: 26px 8px; border-bottom: 1px solid var(--line); text-decoration: none; isolation: isolate; }
 .cat-row::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--main, var(--fg)); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .5s var(--ease); border-radius: 4px; }
 a.cat-row:hover::before, a.cat-row:focus-visible::before { transform: scaleY(1); }
 a.cat-row:hover, a.cat-row:focus-visible { color: var(--ink, var(--inv)); }

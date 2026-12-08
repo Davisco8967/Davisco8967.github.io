@@ -11,7 +11,8 @@
      category    the family it belongs to, e.g. 'Didattica', 'Strumenti', 'Giochi'
      tagline     one sentence, shown big on the card
      description two or three sentences
-     year        year of the first version
+     year        year of the first version, or the school year as text
+                 (e.g. 'a.s. 2025/2026')
      status      'online' (available) or 'soon' (being built: shown only as a
                  line in "In lavorazione", with its name and kind if given)
      platforms   where it runs
@@ -33,7 +34,7 @@
       category: 'Didattica',
       tagline: "Impara l'Assembly 8086 un'istruzione alla volta.",
       description: "Scrivi il programma e lo esegui un'istruzione alla volta, guardando registri, flag, stack e memoria. Se ti perdi, torni indietro.",
-      year: 2026,
+      year: 'a.s. 2025/2026',
       status: 'online',
       platforms: ['Windows', 'macOS', 'Linux', 'Browser', 'Telefono', 'VS Code', 'Terminale'],
       features: [
