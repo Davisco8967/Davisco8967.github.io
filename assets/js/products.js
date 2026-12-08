@@ -23,6 +23,9 @@
      images      desktop: 16:10 screenshot, phone: portrait screenshot
      links       site: the product's own page (every link points here),
                  code: source code, used only for "Segnala un problema"
+     en          the same texts in English, for the English pages: kind,
+                 category, tagline, description, platforms, features, alt
+                 (the screenshot), site (the English page of the product)
 */
 (function () {
   'use strict';
@@ -53,6 +56,21 @@
       links: {
         site: 'https://davisco8967.github.io/tasm2/',
         code: 'https://github.com/Davisco8967/tasm2'
+      },
+      en: {
+        kind: 'IDE and simulator for 8086 Assembly',
+        category: 'Education',
+        tagline: '8086 Assembly, one instruction at a time.',
+        description: 'Write the program and run it one instruction at a time, watching registers, flags, stack and memory. If you get lost, step back.',
+        year: 'School year 2025/2026',
+        platforms: ['Windows', 'macOS', 'Linux', 'Browser', 'Phone', 'VS Code', 'Terminal'],
+        features: [
+          'Step-by-step execution, backwards too',
+          'Errors explained in plain words, with a hint',
+          "Flowchart of the program"
+        ],
+        alt: 'TASM2 running a program: registers, flags, code with the current instruction, stack and variables',
+        site: 'https://davisco8967.github.io/tasm2/en/'
       }
     },
     {
@@ -80,6 +98,20 @@
       links: {
         site: 'https://davisco8967.github.io/Turing-Machine-Simulator-2/',
         code: 'https://github.com/Davisco8967/Turing-Machine-Simulator-2'
+      },
+      en: {
+        kind: 'Turing machine simulator',
+        category: 'Education',
+        tagline: 'Turing machines, one step at a time.',
+        description: 'Write the quintuples the way you write them in class, press play and follow the machine along the tape. Every step is explained in plain words.',
+        platforms: ['Browser', 'Phone'],
+        features: [
+          'Animated tape, forwards and backwards',
+          'State diagram and rule table',
+          'Exercises with automatic checking'
+        ],
+        alt: 'TMS2 running a machine: quintuples on the left, tape with the head, state diagram',
+        site: 'https://davisco8967.github.io/Turing-Machine-Simulator-2/en/'
       }
     }
   ];

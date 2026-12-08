@@ -12,6 +12,9 @@
   <meta property="og:url" content="https://davisco8967.github.io/">
   <meta property="og:image" content="https://davisco8967.github.io/assets/img/og.jpg">
   <link rel="canonical" href="https://davisco8967.github.io/">
+  <link rel="alternate" hreflang="it" href="https://davisco8967.github.io/">
+  <link rel="alternate" hreflang="en" href="https://davisco8967.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://davisco8967.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,6 +28,19 @@
       } catch (e) {}
       document.documentElement.className = c;
     })();
+  </script>
+  <script data-lang-pref data-alt-lang="en" data-alt="en/">
+    // Language: the page remembers IT or EN, chosen with the switch in the menu.
+    (function (s) {
+      try {
+        var want = localStorage.getItem('ms-lang');
+        if (want && want === s.getAttribute('data-alt-lang')) { location.replace(s.getAttribute('data-alt') + location.hash); }
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('[data-lang-switch]');
+          if (a) { localStorage.setItem('ms-lang', a.getAttribute('hreflang')); }
+        });
+      } catch (e) {}
+    })(document.currentScript);
   </script>
 </head>
 <body>
@@ -59,6 +75,7 @@
         <a href="#noi" data-scramble>Chi siamo</a>
         <a href="#blog" data-scramble>Blog</a>
       </div>
+      <a class="nav-lang" translate="no" data-lang-switch href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
       <a class="nav-cta" href="#prodotti"><span class="live" aria-hidden="true"></span><span><span class="js-count">2</span> prodotti online</span></a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
       <div class="nav-progress" aria-hidden="true"><i id="navProgress"></i></div>

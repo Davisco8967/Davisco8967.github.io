@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M&amp;S Labs · Software studio</title>
+  <meta name="description" content="M&amp;S Labs is the software studio of Earl Denver Balitaan Manalili and Davide Scozzi. Our programs: TASM2, for 8086 Assembly, and TMS2, for Turing machines. More are in the works.">
+  <meta name="theme-color" content="#0A0A0B">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="M&amp;S Labs">
+  <meta property="og:description" content="The software studio of Earl Denver Balitaan Manalili and Davide Scozzi.">
+  <meta property="og:url" content="https://davisco8967.github.io/en/">
+  <meta property="og:image" content="https://davisco8967.github.io/assets/img/og.jpg">
+  <link rel="canonical" href="https://davisco8967.github.io/en/">
+  <link rel="alternate" hreflang="it" href="https://davisco8967.github.io/">
+  <link rel="alternate" hreflang="en" href="https://davisco8967.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://davisco8967.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>
+    (function () {
+      var c = 'js';
+      try {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('ms-intro')) { c += ' intro'; }
+      } catch (e) {}
+      document.documentElement.className = c;
+    })();
+  </script>
+  <script data-lang-pref data-alt-lang="it" data-alt="../">
+    // Language: the page remembers IT or EN, chosen with the switch in the menu.
+    (function (s) {
+      try {
+        var want = localStorage.getItem('ms-lang');
+        if (want && want === s.getAttribute('data-alt-lang')) { location.replace(s.getAttribute('data-alt') + location.hash); }
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('[data-lang-switch]');
+          if (a) { localStorage.setItem('ms-lang', a.getAttribute('hreflang')); }
+        });
+      } catch (e) {}
+    })(document.currentScript);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenuto">Skip to content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.3-3.3-1.3-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 4.9 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </svg>
+
+  <!-- Intro, only on the first visit of a session -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-dots"><i></i><i></i><i></i><i></i></div>
+    <div class="loader-row"><span class="loader-word">M<em>&amp;</em>S Labs</span><span class="loader-count" id="loaderCount">000</span></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav" aria-label="Main">
+    <div class="nav-pill">
+      <a class="brand" href="#top" aria-label="M&amp;S Labs, back to the top">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-word">M<em>&amp;</em>S <span>Labs</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#studio" data-scramble>Studio</a>
+        <a href="#prodotti" data-scramble>Products</a>
+        <a href="#metodo" data-scramble>How we work</a>
+        <a href="#noi" data-scramble>About us</a>
+        <a href="#blog" data-scramble>Blog</a>
+      </div>
+      <a class="nav-lang" translate="no" data-lang-switch href="../" hreflang="it" lang="it" aria-label="Versione italiana">IT</a>
+      <a class="nav-cta" href="#prodotti"><span class="live" aria-hidden="true"></span><span><span class="js-count">2</span> products online</span></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
+      <div class="nav-progress" aria-hidden="true"><i id="navProgress"></i></div>
+    </div>
+  </nav>
+
+  <div class="menu" id="menu" hidden>
+    <div class="menu-inner">
+      <a href="#studio"><span>01</span>Studio</a>
+      <a href="#prodotti"><span>02</span>Products</a>
+      <a href="#metodo"><span>03</span>How we work</a>
+      <a href="#noi"><span>04</span>About us</a>
+      <a href="blog/"><span>05</span>Blog</a>
+      <a href="#contatti"><span>06</span>Contact</a>
+    </div>
+    <p class="menu-foot">M&amp;S Labs · Earl Denver Balitaan Manalili and Davide Scozzi</p>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero" id="top" data-tone="dark">
+    <canvas class="dots" id="dots" aria-hidden="true"></canvas>
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-inner wrap">
+      <div class="mark-slot" id="markSlot" aria-hidden="true"></div>
+      <h1 class="sr">M&amp;S Labs</h1>
+      <div class="hero-text">
+        <p class="hero-title" data-split><span>A software studio,</span> <span><em>for two.</em></span></p>
+        <div class="hero-side">
+          <p class="hero-lead">We are Earl Denver Balitaan Manalili and Davide Scozzi, two students. The first programs we released are for school, and we are already working on more.</p>
+          <div class="hero-cta">
+            <a class="btn btn-light" href="#prodotti" data-magnetic><span>See the products</span><svg><use href="#i-down"/></svg></a>
+            <a class="btn btn-ghost" href="#noi" data-magnetic><span>About us</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-bar wrap">
+      <span class="readout" aria-hidden="true">x <b id="rx">000</b> · y <b id="ry">000</b> · <b id="rn">0</b> dots</span>
+      <span class="hero-note"><span>The logo has the colours of our products</span><span class="pchips" id="pchips"></span></span>
+      <span class="scroll-cue" aria-hidden="true">Scroll <i></i></span>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <!-- Ticker: product names and the platforms we have shipped on -->
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+    <!-- Studio -->
+    <section class="studio section" id="studio" data-tone="dark">
+      <div class="wrap">
+        <p class="label" data-decode>(01) The studio</p>
+        <p class="words" id="words">We love writing programs. We made the first ones for the things we study in class. M&amp;S Labs is where we put everything we build together: today two programs for learning computer science, <em>tomorrow more.</em></p>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products section" id="prodotti" data-tone="dark" aria-labelledby="prodTitle">
+      <div class="wrap section-head">
+        <p class="label" data-decode>(02) Products</p>
+        <h2 class="h-xl" id="prodTitle" data-split data-weight><span>What</span> <span>we <em>made</em><sup class="count js-count-pad">02</sup></span></h2>
+        <p class="section-lead">Each one has its own site, with everything you need to get started.</p>
+      </div>
+      <div class="stack wrap" id="stack"></div>
+      <div class="wrap">
+        <div class="wip" id="wip" data-reveal>
+          <span class="wip-tag"><span class="live" aria-hidden="true"></span>In the works</span>
+          <p class="wip-text" id="wipText">More programs, and not only for school. We'll show them when they are ready.</p>
+          <div class="wip-items" id="wipItems" aria-hidden="true"></div>
+        </div>
+      </div>
+      <noscript>
+        <ul class="wrap noscript-list">
+          <li><a href="https://davisco8967.github.io/tasm2/en/">TASM2, IDE and simulator for 8086 Assembly</a></li>
+          <li><a href="https://davisco8967.github.io/Turing-Machine-Simulator-2/en/">TMS2, Turing machine simulator</a></li>
+        </ul>
+      </noscript>
+    </section>
+
+    <!-- Catalogue -->
+    <section class="catalog section" id="catalogo" data-tone="dark" aria-labelledby="catTitle">
+      <div class="wrap">
+        <div class="cat-head">
+          <p class="label" data-decode>(03) Catalogue</p>
+          <h2 class="h-md" id="catTitle">All products</h2>
+        </div>
+        <div class="cat" role="table" aria-label="Product catalogue">
+          <div class="cat-row cat-th" role="row">
+            <span role="columnheader">No.</span>
+            <span role="columnheader">Product</span>
+            <span role="columnheader">What it is</span>
+            <span role="columnheader">Category</span>
+            <span role="columnheader">Year</span>
+            <span role="columnheader"><span class="sr">Site</span></span>
+          </div>
+          <div id="catRows" role="rowgroup"></div>
+        </div>
+      </div>
+      <div class="cat-preview" id="catPreview" aria-hidden="true"><img alt=""></div>
+    </section>
+
+    <!-- How we work (light panel) -->
+    <section class="method section" id="metodo" data-tone="light" aria-labelledby="metTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="label" data-decode>(04) How we work</p>
+          <h2 class="h-xl" id="metTitle" data-split data-weight><span>How</span> <span><em>we work</em></span></h2>
+        </div>
+
+        <article class="ai" id="ai" data-reveal aria-labelledby="aiTitle">
+          <div class="ai-copy">
+            <h3 id="aiTitle">What about AI?</h3>
+            <p>Yes, we use it. But the ideas are all ours: we decide what to build, how it should work, what it should look like and when it is ready.</p>
+            <p>We wrote part of TASM2 before we used AI at all. Today it helps us work faster and take better care of quality, and we use it responsibly.</p>
+            <ul class="ai-split">
+              <li><b>Ours</b><span>The idea, the design, the choices, the final word.</span></li>
+              <li><b>With help from AI</b><span>Part of the code, the checks, the finishing touches.</span></li>
+            </ul>
+          </div>
+          <div class="ai-art" aria-hidden="true">
+            <div class="ai-note">
+              <span class="ai-label">The idea · ours</span>
+              <p class="ai-hand" id="aiHand"></p>
+              <span class="ai-who" id="aiWho"></span>
+            </div>
+            <div class="ai-link"><i></i><i></i><i></i></div>
+            <div class="ai-code">
+              <span class="ai-label">The code · us + AI</span>
+              <pre id="aiCode"></pre>
+            </div>
+          </div>
+        </article>
+
+        <div class="bento">
+          <article class="tile t-build" data-reveal>
+            <div class="tile-art">
+              <div class="build" id="build" data-stage="0">
+                <div class="b-bar"><i></i><i></i><i></i></div>
+                <div class="b-body"><div class="b-side"><i></i><i></i><i></i><i></i></div><div class="b-main"><i class="b-h"></i><i class="b-p"></i><i class="b-p s"></i><i class="b-btn"></i></div><div class="b-card"></div></div>
+              </div>
+              <ol class="b-steps" id="buildSteps"><li>Sketch</li><li>Design</li><li>Program</li></ol>
+            </div>
+            <h3>From idea to program</h3>
+            <p>We follow every product from start to finish: design, code, interface and website.</p>
+          </article>
+
+          <article class="tile t-plat" data-reveal>
+            <div class="tile-art">
+              <ul class="plats" id="plats"></ul>
+            </div>
+            <h3>Where it's needed</h3>
+            <p>A program has to run wherever its users need it. So far we have released on all these platforms.</p>
+          </article>
+
+          <article class="tile t-code" data-reveal>
+            <div class="tile-art">
+              <svg class="graph" id="graph" viewBox="0 0 320 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+            </div>
+            <h3>Code on GitHub</h3>
+            <p>The code of our projects is public: you can read it, try it and report a problem to us.</p>
+            <a class="tile-link" href="https://github.com/Davisco8967">github.com/Davisco8967<svg><use href="#i-out"/></svg></a>
+          </article>
+        </div>
+
+        <dl class="stats">
+          <div class="stat" data-reveal><dt>Products online</dt><dd><span data-count-to="products">0</span></dd></div>
+          <div class="stat" data-reveal><dt>Platforms</dt><dd><span data-count-to="platforms">0</span></dd></div>
+          <div class="stat" data-reveal><dt>People on the team</dt><dd><span data-count-to="2">0</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="team section" id="noi" data-tone="dark" aria-labelledby="teamTitle">
+      <div class="wrap">
+        <p class="label" data-decode>(05) About us</p>
+        <h2 class="h-xl team-title" id="teamTitle" data-split data-weight><span><em>M</em>analili</span> <span class="amp">&amp;</span> <span><em>S</em>cozzi</span></h2>
+        <div class="team-grid">
+          <p class="team-lead">M&amp;S are our initials. We are students, and we design and write everything you find here together.</p>
+          <div class="people">
+            <article class="person" data-reveal style="--c1:#4A93E0;--c2:#2EF2A0">
+              <span class="person-mono" aria-hidden="true">DM</span>
+              <div><h3>Earl Denver Balitaan Manalili</h3><p>Co-founder</p></div>
+            </article>
+            <article class="person" data-reveal style="--c1:#F08A4B;--c2:#FF4D94">
+              <span class="person-mono" aria-hidden="true">DS</span>
+              <div><h3>Davide Scozzi</h3><p>Co-founder</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog: the latest news, the whole story is on blog/ -->
+    <section class="news section" id="blog" data-tone="dark" aria-labelledby="newsTitle">
+      <div class="wrap section-head">
+        <p class="label" data-decode>(06) Blog</p>
+        <h2 class="h-xl" id="newsTitle" data-split data-weight><span>What's</span> <span><em>new</em></span></h2>
+        <p class="section-lead">What we have added to our programs, with something to try right away.</p>
+      </div>
+      <div class="wrap">
+        <div class="news-grid">
+          <a class="news-card" href="blog/#basic" data-reveal style="--p1:#4A93E0;--p2:#F08A4B">
+            <span class="news-top"><span class="ptag"><i></i>TASM2</span><time datetime="2026-12-08">Dec 8, 2026</time></span>
+            <h3>We wrote a BASIC. <em>In Assembly.</em></h3>
+            <p>A small language with Italian keywords, in more than 1,600 lines of 8086 Assembly. Type STAMPA 2 + 3 * 4 and it answers 14.</p>
+            <span class="news-more">Read and try<svg><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="news-card" href="blog/#calcolatrice" data-reveal style="--p1:#2EF2A0;--p2:#FF4D94">
+            <span class="news-top"><span class="ptag"><i></i>TMS2</span><time datetime="2026-12-08">Dec 8, 2026</time></span>
+            <h3>A calculator made of <em>2174 rules</em></h3>
+            <p>Six tapes and numbers as long as you like: 100! has 158 digits, and the Turing machine computes it in 167,697 steps.</p>
+            <span class="news-more">Read and try<svg><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="news-card" href="blog/#flusso" data-reveal style="--p1:#4A93E0;--p2:#F08A4B">
+            <span class="news-top"><span class="ptag"><i></i>TASM2</span><time datetime="2026-12-01">Dec 1, 2026</time></span>
+            <h3>TASM2 in the browser, with the <em>flowchart</em></h3>
+            <p>TASM2 Web opens on your phone too, and every version draws the program's flowchart.</p>
+            <span class="news-more">Read and try<svg><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+        <div class="news-foot">
+          <p>The whole story, from the first version of TASM2 to today.</p>
+          <a class="btn btn-ghost" href="blog/" data-magnetic><span>Open the blog</span><svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact section" id="contatti" data-tone="dark" aria-labelledby="ctTitle">
+      <div class="big-marquee" aria-hidden="true"><div class="big-track"><span>Write to us</span><span>Write to us</span><span>Write to us</span><span>Write to us</span></div></div>
+      <div class="wrap contact-grid">
+        <div>
+          <p class="label" data-decode>(07) Contact</p>
+          <h2 class="h-lg" id="ctTitle">Something to <em>tell us?</em></h2>
+          <p class="contact-lead">For now you can find us on GitHub. If you found a bug in one of our programs, open an issue in its project: it comes straight to us.</p>
+          <ul class="contact-links" id="contactLinks"></ul>
+        </div>
+        <a class="orb" href="https://github.com/Davisco8967" data-magnetic data-cursor="Open">
+          <span class="orb-text">Our<br>GitHub</span>
+          <svg class="orb-arrow"><use href="#i-out"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-tone="dark">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <span class="brand-word big">M<em>&amp;</em>S <span>Labs</span></span>
+        <p>The software studio of Earl Denver Balitaan Manalili and Davide Scozzi.</p>
+      </div>
+      <div class="foot-col"><h4>Products</h4><ul id="footProducts"></ul></div>
+      <div class="foot-col"><h4>Studio</h4><ul>
+        <li><a href="#studio">The studio</a></li>
+        <li><a href="#metodo">How we work</a></li>
+        <li><a href="#noi">About us</a></li>
+        <li><a href="blog/">Blog</a></li>
+        <li><a href="#contatti">Contact</a></li>
+      </ul></div>
+      <div class="foot-col"><h4>More</h4><ul>
+        <li><a href="https://github.com/Davisco8967">GitHub</a></li>
+        <li><a href="https://github.com/Davisco8967/Davisco8967.github.io/blob/main/THIRD_PARTY_NOTICES.md">Credits and licences</a></li>
+        <li><a href="#top" class="to-top">Back to top <svg><use href="#i-up"/></svg></a></li>
+      </ul></div>
+    </div>
+    <div class="giant" id="giant" aria-hidden="true">
+      <span class="giant-base">M<em>&amp;</em>S Labs</span>
+      <span class="giant-lit">M<em>&amp;</em>S Labs</span>
+    </div>
+    <div class="wrap foot-bottom">
+      <p>© <span id="year">2026</span> M&amp;S Labs · Earl Denver Balitaan Manalili and Davide Scozzi</p>
+      <p>Made in Italy</p>
+    </div>
+  </footer>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><i class="cursor-dot"></i><i class="cursor-ring"><span id="cursorLabel"></span></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <script src="../assets/js/products.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog · M&amp;S Labs</title>
+  <meta name="description" content="The M&amp;S Labs blog: what we added to TASM2 and TMS2, when, and what is worth trying.">
+  <meta name="theme-color" content="#0A0A0B">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blog · M&amp;S Labs">
+  <meta property="og:description" content="What's new in TASM2 and TMS2, and things to try.">
+  <meta property="og:url" content="https://davisco8967.github.io/en/blog/">
+  <meta property="og:image" content="https://davisco8967.github.io/assets/img/og.jpg">
+  <link rel="canonical" href="https://davisco8967.github.io/en/blog/">
+  <link rel="alternate" hreflang="it" href="https://davisco8967.github.io/blog/">
+  <link rel="alternate" hreflang="en" href="https://davisco8967.github.io/en/blog/">
+  <link rel="alternate" hreflang="x-default" href="https://davisco8967.github.io/blog/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <script>document.documentElement.className = 'js';</script>
+  <script data-lang-pref data-alt-lang="it" data-alt="../../blog/">
+    // Language: the page remembers IT or EN, chosen with the switch in the menu.
+    (function (s) {
+      try {
+        var want = localStorage.getItem('ms-lang');
+        if (want && want === s.getAttribute('data-alt-lang')) { location.replace(s.getAttribute('data-alt') + location.hash); }
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('[data-lang-switch]');
+          if (a) { localStorage.setItem('ms-lang', a.getAttribute('hreflang')); }
+        });
+      } catch (e) {}
+    })(document.currentScript);
+  </script>
+</head>
+<body class="diary-page">
+  <a class="skip" href="#contenuto">Skip to content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.3-3.3-1.3-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 4.9 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5.5v13l11-6.5z"/></symbol>
+  </svg>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav" aria-label="Main">
+    <div class="nav-pill">
+      <a class="brand" href="../" aria-label="M&amp;S Labs, home page">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-word">M<em>&amp;</em>S <span>Labs</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../#studio" data-scramble>Studio</a>
+        <a href="../#prodotti" data-scramble>Products</a>
+        <a href="../#metodo" data-scramble>How we work</a>
+        <a href="../#noi" data-scramble>About us</a>
+        <a href="./" class="on" aria-current="page" data-scramble>Blog</a>
+      </div>
+      <a class="nav-lang" translate="no" data-lang-switch href="../../blog/" hreflang="it" lang="it" aria-label="Versione italiana">IT</a>
+      <a class="nav-cta" href="../#prodotti"><span class="live" aria-hidden="true"></span><span><span class="js-count">2</span> products online</span></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
+      <div class="nav-progress" aria-hidden="true"><i id="navProgress"></i></div>
+    </div>
+  </nav>
+
+  <div class="menu" id="menu" hidden>
+    <div class="menu-inner">
+      <a href="../#studio"><span>01</span>Studio</a>
+      <a href="../#prodotti"><span>02</span>Products</a>
+      <a href="../#metodo"><span>03</span>How we work</a>
+      <a href="../#noi"><span>04</span>About us</a>
+      <a href="./"><span>05</span>Blog</a>
+      <a href="../#contatti"><span>06</span>Contact</a>
+    </div>
+    <p class="menu-foot">M&amp;S Labs · Earl Denver Balitaan Manalili and Davide Scozzi</p>
+  </div>
+
+  <main id="contenuto">
+    <!-- Header -->
+    <header class="d-hero" id="top" data-tone="dark">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="wrap">
+        <p class="label" data-decode>(06) Blog</p>
+        <h1 class="h-xl d-title" data-split data-weight><span>Our</span> <span><em>blog</em></span></h1>
+        <div class="d-intro">
+          <p class="d-lead">What we have added to our programs, and when. At the top the biggest news, each with something to try right away; below, the whole story from the start.</p>
+          <dl class="d-facts" data-reveal>
+            <div><dt>First version</dt><dd>May 2026</dd></div>
+            <div><dt>Updates</dt><dd id="dCount">11</dd></div>
+            <div><dt>Latest</dt><dd>December 8, 2026</dd></div>
+          </dl>
+        </div>
+      </div>
+    </header>
+
+    <!-- Featured articles -->
+    <section class="d-feat" aria-label="Articles" data-tone="dark">
+      <div class="wrap">
+
+        <article class="post" id="basic" data-p="tasm2" style="--p1:#4A93E0;--p2:#F08A4B">
+          <div class="post-meta" data-reveal>
+            <span class="ptag"><i></i>TASM2</span>
+            <time datetime="2026-12-08">December 8, 2026</time>
+            <span class="post-n">No. 03</span>
+          </div>
+          <div class="post-body" data-reveal>
+            <h2 class="post-title">We wrote a BASIC. <em>In Assembly.</em></h2>
+            <p class="post-lead">We wanted to see how far you can go with the 8086 Assembly we study in class. The answer is the new example 11 of TASM2: a small BASIC with Italian keywords, written in more than 1,600 lines of Assembly.</p>
+            <div class="post-cols">
+              <div class="post-text">
+                <p>Type <code>STAMPA 2 + 3 * 4</code> (that's PRINT) and it answers 14, with the right precedence. Write a program with line numbers, then <code>ELENCO</code> to list it and <code>ESEGUI</code> to run it. There are <code>SE ... ALLORA</code> (IF ... THEN), <code>PER</code> loops, jumps and subroutines.</p>
+                <p>Underneath are the same instructions as the exercises: keywords become tokens, expressions are evaluated by procedures that call themselves, and loops keep count on the stack.</p>
+                <p>To make it run well we also made the TASM2 engine faster, and now <b>Run to end</b> no longer stops when the program asks for something: after your answer it carries on by itself.</p>
+              </div>
+              <pre class="d-term" aria-label="A session in the TASM2 BASIC"><span class="d-term-bar">11_basic.asm · console</span><span class="in">&gt; STAMPA 2 + 3 * 4</span>
+14
+<span class="in">&gt; PER I = 1 A 10: STAMPA I * I;" ";: PROSSIMO I</span>
+1 4 9 16 25 36 49 64 81 100
+<span class="in">&gt; DEMO 3</span>
+Caricato "Piramide di asterischi"
+<span class="in">&gt; ESEGUI</span>
+Quanti piani? <span class="in">4</span>
+   *
+  ***
+ *****
+*******</pre>
+            </div>
+            <div class="try-box">
+              <p class="try-h"><svg><use href="#i-play"/></svg>Try it</p>
+              <ul class="try-cmds">
+                <li><code>DEMO 1</code><span>the computer picks a number, you guess it</span></li>
+                <li><code>DEMO 3</code><span>a pyramid as tall as you like</span></li>
+                <li><code>AIUTO</code><span>every instruction, explained (in Italian)</span></li>
+              </ul>
+              <a class="btn btn-light" href="https://davisco8967.github.io/tasm2/app/#esempio=11_basic"><span>Open the BASIC in TASM2 Web</span><svg><use href="#i-out"/></svg></a>
+              <p class="try-note">The example opens: press Run and then End, and type in the console.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" id="calcolatrice" data-p="tms2" style="--p1:#2EF2A0;--p2:#FF4D94">
+          <div class="post-meta" data-reveal>
+            <span class="ptag"><i></i>TMS2</span>
+            <time datetime="2026-12-08">December 8, 2026</time>
+            <span class="post-n">No. 02</span>
+          </div>
+          <div class="post-body" data-reveal>
+            <h2 class="post-title">A calculator made of <em>2174 rules</em></h2>
+            <p class="post-lead">A Turing machine can only read a symbol, write another one and move by one cell. And yet, with six tapes, it does arithmetic on numbers as long as you like.</p>
+            <div class="d-tape" aria-hidden="true"><span style="--i:1">3</span><span style="--i:2">0</span><span style="--i:3">!</span><span class="eq" style="--i:4">=</span><span style="--i:5">2</span><span style="--i:6">6</span><span style="--i:7">5</span><span style="--i:8">2</span><span style="--i:9">5</span><span style="--i:10">2</span><span style="--i:11">8</span><span style="--i:12">5</span><span style="--i:13">9</span><span style="--i:14">8</span><span style="--i:15">1</span><span style="--i:16">2</span><span style="--i:17">1</span><span style="--i:18">9</span><span style="--i:19">1</span><span style="--i:20">0</span><span style="--i:21">5</span><span style="--i:22">8</span><span style="--i:23">6</span><span style="--i:24">3</span><span style="--i:25">6</span><span style="--i:26">3</span><span style="--i:27">0</span><span style="--i:28">8</span><span style="--i:29">4</span><span style="--i:30">8</span><span style="--i:31">0</span><span style="--i:32">0</span><span style="--i:33">0</span><span style="--i:34">0</span><span style="--i:35">0</span><span style="--i:36">0</span><span style="--i:37">0</span></div>
+            <div class="post-cols">
+              <div class="post-text">
+                <p>The <b>infinite calculator</b> is the new TMS2 example: 6 tapes, 63 states and 2174 rules. It adds with carries the way you do on paper, multiplies by adding, and computes powers and factorials.</p>
+                <p>100! has 158 digits and the machine takes 167,697 steps. TMS2 runs them in less than a second, and then you can go back and look at them one by one.</p>
+              </div>
+              <div class="post-text">
+                <p>With many tapes the screen filled up and the diagram disappeared. Now there is a bar to drag between the tapes and the diagram, and with four tapes or more the cells get smaller.</p>
+                <p>A rule of the calculator has twenty parts: the state, the six symbols read, the new state, the six symbols written and the six moves.</p>
+              </div>
+            </div>
+            <div class="try-box">
+              <p class="try-h"><svg><use href="#i-play"/></svg>Try it</p>
+              <div class="try-chips">
+                <a href="https://davisco8967.github.io/Turing-Machine-Simulator-2/app/?lang=en#esempio=calcolatrice&amp;nastro=2%5E100"><code>2^100</code><svg><use href="#i-out"/></svg></a>
+                <a href="https://davisco8967.github.io/Turing-Machine-Simulator-2/app/?lang=en#esempio=calcolatrice&amp;nastro=30!"><code>30!</code><svg><use href="#i-out"/></svg></a>
+                <a href="https://davisco8967.github.io/Turing-Machine-Simulator-2/app/?lang=en#esempio=calcolatrice&amp;nastro=12345679*81"><code>12345679*81</code><svg><use href="#i-out"/></svg></a>
+                <a href="https://davisco8967.github.io/Turing-Machine-Simulator-2/app/?lang=en#esempio=calcolatrice&amp;nastro=100!"><code>100!</code><svg><use href="#i-out"/></svg></a>
+              </div>
+              <p class="try-note">Each sum opens TMS2 with the numbers already on the tape: press Run, or the End key to jump to the result.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" id="flusso" data-p="tasm2" style="--p1:#4A93E0;--p2:#F08A4B">
+          <div class="post-meta" data-reveal>
+            <span class="ptag"><i></i>TASM2</span>
+            <time datetime="2026-12-01">December 1, 2026</time>
+            <span class="post-n">No. 01</span>
+          </div>
+          <div class="post-body" data-reveal>
+            <h2 class="post-title">TASM2 in the browser, with the <em>flowchart</em></h2>
+            <p class="post-lead">TASM2 started as a program to install. Since December there is also TASM2 Web: it opens in the browser, on your phone too, with nothing to install.</p>
+            <div class="post-cols">
+              <div class="post-text">
+                <p>The same update brought the <b>flowchart</b>: TASM2 reads the program and draws it, with jumps, loops and procedures. It is in every version, from the computer to the phone.</p>
+                <p>It is the fastest way to see where a <code>JMP</code> ends up, or why a loop never stops.</p>
+              </div>
+              <svg class="d-flow" viewBox="0 0 280 236" role="img" aria-label="The flowchart of example 03: MOV CX, 10, then a loop that prints a character, INC DL and LOOP, which goes back until CX is 0">
+                <rect x="95" y="4" width="90" height="28" rx="14"/><text x="140" y="22">start</text>
+                <rect x="70" y="50" width="140" height="30" rx="6"/><text x="140" y="69">MOV CX, 10</text>
+                <rect x="70" y="98" width="140" height="30" rx="6"/><text x="140" y="117">INT 21h · print</text>
+                <rect x="70" y="146" width="140" height="30" rx="6"/><text x="140" y="165">INC DL</text>
+                <path class="dia" d="M140 194l46 19-46 19-46-19z"/><text x="140" y="217">LOOP</text>
+                <path class="ln" d="M140 32v18M140 80v18M140 128v18M140 176v18"/>
+                <path class="ln back" d="M186 213h56V113h-32"/><text class="sm" x="248" y="168">CX ≠ 0</text>
+                <path class="ln" d="M94 213H46"/><text class="sm" x="26" y="217">end</text>
+              </svg>
+            </div>
+            <div class="try-box">
+              <p class="try-h"><svg><use href="#i-play"/></svg>Try it</p>
+              <p class="try-p">Open example 03, the one that counts from 0 to 9 with <code>LOOP</code>, and switch to the <b>Diagram</b> tab. Then run the program one step at a time and watch the arrow going back until <code>CX</code> is 0.</p>
+              <a class="btn btn-light" href="https://davisco8967.github.io/tasm2/app/#esempio=03_ciclo_loop"><span>Open the example in TASM2 Web</span><svg><use href="#i-out"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="d-log section" id="storico" data-tone="dark" aria-labelledby="logTitle">
+      <div class="wrap">
+        <div class="d-log-head">
+          <div>
+            <p class="label" data-decode>History</p>
+            <h2 class="h-lg" id="logTitle" data-split><span>From the start,</span> <span><em>in order</em></span></h2>
+          </div>
+          <div class="d-filter" id="dFilter" role="group" aria-label="Show">
+            <button type="button" aria-pressed="true" data-f="">All</button>
+            <button type="button" aria-pressed="false" data-f="tasm2" style="--p1:#4A93E0">TASM2</button>
+            <button type="button" aria-pressed="false" data-f="tms2" style="--p1:#2EF2A0">TMS2</button>
+            <button type="button" aria-pressed="false" data-f="studio" style="--p1:#F2F0EB">Studio</button>
+          </div>
+        </div>
+
+        <ol class="log" id="dLog">
+          <li class="log-month">December 2026</li>
+          <li class="log-item" data-p="tasm2" style="--p1:#4A93E0">
+            <time datetime="2026-12-08">Dec 8</time><span class="ptag"><i></i>TASM2</span>
+            <div><h3>A BASIC with Italian keywords, written in Assembly</h3><p>Example 11 is a console where you write and run BASIC programs. The engine is faster on big programs and "Run to end" carries on after input.</p><a href="#basic">Read the article</a></div>
+          </li>
+          <li class="log-item" data-p="tms2" style="--p1:#2EF2A0">
+            <time datetime="2026-12-08">Dec 8</time><span class="ptag"><i></i>TMS2</span>
+            <div><h3>The infinite calculator</h3><p>Six tapes, 63 states and 2174 rules: sums, differences, products, powers and factorials with no limit on digits. And a bar to share the space between tapes and diagram.</p><a href="#calcolatrice">Read the article</a></div>
+          </li>
+          <li class="log-item" data-p="studio" style="--p1:#F2F0EB">
+            <time datetime="2026-12-08">Dec 8</time><span class="ptag"><i></i>Studio</span>
+            <div><h3>The M&amp;S Labs website</h3><p>One place for all our programs, with the catalogue and who we are. And from today, this blog too.</p><a href="../">Visit the site</a></div>
+          </li>
+          <li class="log-item" data-p="tasm2" style="--p1:#4A93E0">
+            <time datetime="2026-12-08">Dec 8</time><span class="ptag"><i></i>TASM2</span>
+            <div><h3>A new website for TASM2</h3><p>Dark theme, Assembly-themed effects, and downloads for every system in one place.</p><a href="https://davisco8967.github.io/tasm2/en/">Open the site</a></div>
+          </li>
+          <li class="log-item" data-p="tms2" style="--p1:#2EF2A0">
+            <time datetime="2026-12-08">Dec 8</time><span class="ptag"><i></i>TMS2</span>
+            <div><h3>The TMS2 website</h3><p>A landing page where the machines really run: the quintuple comes apart as you scroll and the examples start with a click. The code is under the MIT licence.</p><a href="https://davisco8967.github.io/Turing-Machine-Simulator-2/en/">Open the site</a></div>
+          </li>
+          <li class="log-item big" data-p="tms2" style="--p1:#2EF2A0">
+            <time datetime="2026-12-07">Dec 7</time><span class="ptag"><i></i>TMS2</span>
+            <div><h3>TMS2 is born</h3><p>The Turing machine simulator we wished we had: quintuples like in class and in competitions, an animated tape going forwards and backwards, an editable state diagram, up to 6 tapes, 14 exercises with checking, sharing with links and QR codes, and a whiteboard mode. It works offline too.</p><a href="https://davisco8967.github.io/Turing-Machine-Simulator-2/app/?lang=en">Open TMS2</a></div>
+          </li>
+          <li class="log-item" data-p="tasm2" style="--p1:#4A93E0">
+            <time datetime="2026-12-02">Dec 2</time><span class="ptag"><i></i>TASM2</span>
+            <div><h3>Version 1.2.0, open source</h3><p>The code of TASM2 is on GitHub, for everyone. The engine now understands constant expressions, the <code>$</code> symbol and nested <code>DUP</code>s.</p><a href="https://github.com/Davisco8967/tasm2">See the code</a></div>
+          </li>
+          <li class="log-item" data-p="tasm2" style="--p1:#4A93E0">
+            <time datetime="2026-12-01">Dec 1</time><span class="ptag"><i></i>TASM2</span>
+            <div><h3>TASM2 Web and the flowchart</h3><p>TASM2 opens in the browser, on your phone too. Every version draws the program's flowchart. The website arrives too, with the downloads.</p><a href="#flusso">Read the article</a></div>
+          </li>
+          <li class="log-month">November 2026</li>
+          <li class="log-item big" data-p="tasm2" style="--p1:#4A93E0">
+            <time datetime="2026-11-07">Nov 7</time><span class="ptag"><i></i>TASM2</span>
+            <div><h3>On Windows, macOS and Linux</h3><p>TASM2 runs on all three systems. Also new: the <code>tasm2</code> command for the terminal, a full-screen debugger in the terminal, the VS Code extension and 10 commented examples.</p></div>
+          </li>
+          <li class="log-month">May 2026</li>
+          <li class="log-item" data-p="tasm2" style="--p1:#4A93E0">
+            <time datetime="2026-05-29">May 29</time><span class="ptag"><i></i>TASM2</span>
+            <div><h3>Errors, before running</h3><p>TASM2 checks values too large for their type and variables or labels that don't exist, and tells you before running. On Windows a single file is enough, with no installation.</p></div>
+          </li>
+          <li class="log-item big" data-p="tasm2" style="--p1:#4A93E0">
+            <time datetime="2026-05-27">May 27</time><span class="ptag"><i></i>TASM2</span>
+            <div><h3>The first version of TASM2</h3><p>Where it all began: an editor that flags errors as you type, the 8086 simulator with registers, flags, stack and variables, and a button to go back one step. Then macros, light and dark themes and the guide.</p></div>
+          </li>
+        </ol>
+        <p class="log-empty" id="dEmpty" hidden>Nothing here, for now.</p>
+      </div>
+    </section>
+
+    <section class="contact section d-next" data-tone="dark" aria-labelledby="nextTitle">
+      <div class="wrap">
+        <p class="label">Coming soon</p>
+        <h2 class="h-md" id="nextTitle">We're already working on <em>more.</em></h2>
+        <p class="contact-lead">When it's ready you'll find it here. Meanwhile, if you find a bug in one of our programs, open an issue in its project on GitHub: it comes straight to us.</p>
+        <div class="d-next-cta">
+          <a class="btn btn-light" href="../#prodotti" data-magnetic><span>See the products</span><svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="https://github.com/Davisco8967" data-magnetic><svg><use href="#i-github"/></svg><span>GitHub</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-tone="dark">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <span class="brand-word big">M<em>&amp;</em>S <span>Labs</span></span>
+        <p>The software studio of Earl Denver Balitaan Manalili and Davide Scozzi.</p>
+      </div>
+      <div class="foot-col"><h4>Products</h4><ul id="footProducts"></ul></div>
+      <div class="foot-col"><h4>Studio</h4><ul>
+        <li><a href="../#studio">The studio</a></li>
+        <li><a href="../#metodo">How we work</a></li>
+        <li><a href="../#noi">About us</a></li>
+        <li><a href="./">Blog</a></li>
+      </ul></div>
+      <div class="foot-col"><h4>More</h4><ul>
+        <li><a href="https://github.com/Davisco8967">GitHub</a></li>
+        <li><a href="https://github.com/Davisco8967/Davisco8967.github.io/blob/main/THIRD_PARTY_NOTICES.md">Credits and licences</a></li>
+        <li><a href="#top" class="to-top">Back to top <svg><use href="#i-up"/></svg></a></li>
+      </ul></div>
+    </div>
+    <div class="giant" id="giant" aria-hidden="true">
+      <span class="giant-base">M<em>&amp;</em>S Labs</span>
+      <span class="giant-lit">M<em>&amp;</em>S Labs</span>
+    </div>
+    <div class="wrap foot-bottom">
+      <p>© <span id="year">2026</span> M&amp;S Labs · Earl Denver Balitaan Manalili and Davide Scozzi</p>
+      <p>Made in Italy</p>
+    </div>
+  </footer>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><i class="cursor-dot"></i><i class="cursor-ring"><span id="cursorLabel"></span></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <script src="../../assets/js/products.js"></script>
+  <script src="../../assets/js/site.js"></script>
+</body>
+</html>

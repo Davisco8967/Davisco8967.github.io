@@ -5,7 +5,38 @@
 (function () {
   'use strict';
 
-  var P = (window.MS_PRODUCTS || []).filter(function (p) { return p && p.id; });
+  // The English pages are the same page with lang="en": texts made here follow it.
+  var EN = document.documentElement.lang === 'en';
+  var tr = function (it, en) { return EN ? en : it; };
+  // A product in the language of the page: its "en" fields replace the Italian ones.
+  function local(p) {
+    if (!EN || !p || !p.en) { return p; }
+    var q = {};
+    Object.keys(p).forEach(function (k) { q[k] = p[k]; });
+    Object.keys(p.en).forEach(function (k) { q[k] = p.en[k]; });
+    q.images = {};
+    Object.keys(p.images || {}).forEach(function (k) { q.images[k] = p.images[k]; });
+    if (p.en.alt) { q.images.alt = p.en.alt; }
+    q.links = {};
+    Object.keys(p.links || {}).forEach(function (k) { q.links[k] = p.links[k]; });
+    if (p.en.site) { q.links.site = p.en.site; }
+    return q;
+  }
+
+  // Image paths in products.js start from the root of the site, wherever the page is.
+  var ROOT = (function () {
+    var s = document.querySelector('script[src$="products.js"]');
+    return s ? s.src.replace(/assets\/js\/products\.js.*$/, '') : '';
+  })();
+  var asset = function (u) { return u && !/^([a-z]+:|\/)/i.test(u) ? ROOT + u : u; };
+  var P = (window.MS_PRODUCTS || []).filter(function (p) { return p && p.id; }).map(function (p) {
+    var q = local(p);
+    if (q === p) { q = {}; Object.keys(p).forEach(function (k) { q[k] = p[k]; }); q.images = {}; Object.keys(p.images || {}).forEach(function (k) { q.images[k] = p.images[k]; }); }
+    q.icon = asset(q.icon);
+    q.images.desktop = asset(q.images.desktop);
+    q.images.phone = asset(q.images.phone);
+    return q;
+  });
   var LIVE = P.filter(function (p) { return p.status !== 'soon'; });
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -100,7 +131,7 @@
       idx.appendChild(el('i', null, '/ ' + pad(total)));
       var st = el('span', 'status');
       st.appendChild(el('span', 'live'));
-      st.appendChild(document.createTextNode('Disponibile'));
+      st.appendChild(document.createTextNode(tr('Disponibile', 'Available')));
       t.appendChild(idx);
       t.appendChild(st);
       if (p.category) { t.appendChild(el('span', 'card-cat', p.category)); }
@@ -126,12 +157,12 @@
       info.appendChild(ul);
       var cta = el('div', 'card-cta');
       var a1 = link(site, 'btn btn-main', '');
-      a1.appendChild(el('span', null, 'Vai al sito di ' + p.name));
+      a1.appendChild(el('span', null, tr('Vai al sito di ', 'Visit the ') + p.name + tr('', ' site')));
       a1.appendChild(icon('i-arrow'));
       a1.setAttribute('data-magnetic', '');
       cta.appendChild(a1);
       var plat = el('ul', 'card-plat');
-      plat.setAttribute('aria-label', 'Dove funziona');
+      plat.setAttribute('aria-label', tr('Dove funziona', 'Where it runs'));
       (p.platforms || []).forEach(function (x) { plat.appendChild(el('li', null, x)); });
       cta.appendChild(plat);
       info.appendChild(cta);
@@ -139,7 +170,7 @@
 
       var media = link(site, 'card-media', '');
       media.setAttribute('data-cursor', 'Scopri');
-      media.setAttribute('aria-label', 'Sito di ' + p.name);
+      media.setAttribute('aria-label', tr('Sito di ', 'Website of ') + p.name);
       media.tabIndex = -1;
       var rig = el('div', 'media-rig');
       var win = el('figure', 'win');
@@ -194,7 +225,7 @@
       });
       var tail = el('div', 'cat-tail');
       tail.appendChild(el('span', 'live'));
-      tail.appendChild(document.createTextNode(SOON.length ? 'In lavorazione: ' + SOON.map(function (p) { return p.name; }).join(', ') : 'Altri programmi in lavorazione'));
+      tail.appendChild(document.createTextNode(SOON.length ? tr('In lavorazione: ', 'In the works: ') + SOON.map(function (p) { return p.name; }).join(', ') : tr('Altri programmi in lavorazione', 'More programs in the works')));
       rows.appendChild(tail);
     }
 
@@ -238,7 +269,7 @@
         var a = link(p.links.code.replace(/\/$/, '') + '/issues', null, '');
         productVars(a, p);
         a.appendChild(el('i'));
-        a.appendChild(document.createTextNode('Segnala un problema in ' + p.name));
+        a.appendChild(document.createTextNode(tr('Segnala un problema in ', 'Report a problem in ') + p.name));
         li.appendChild(a);
         cl.appendChild(li);
       });
@@ -250,7 +281,7 @@
       var words = [];
       LIVE.forEach(function (p) { words.push({ t: p.name, c: p.colors.main }); });
       PLATFORMS.forEach(function (t, k) { words.push({ t: t, c: PALETTE[k % PALETTE.length], em: k % 2 === 0 }); });
-      words.push({ t: 'e altro in lavorazione', c: '#FFC857', em: true });
+      words.push({ t: tr('e altro in lavorazione', 'and more in the works'), c: '#FFC857', em: true });
       var group = function () {
         var g = el('div', 'tick');
         words.forEach(function (w) {
@@ -277,7 +308,7 @@
         b.appendChild(el('i'));
         b.appendChild(el('i', 'b'));
         b.appendChild(document.createTextNode(p.name));
-        b.setAttribute('aria-label', 'Colora il logo con i colori di ' + p.name);
+        b.setAttribute('aria-label', tr('Colora il logo con i colori di ', 'Colour the logo with the colours of ') + p.name);
         var on = function () { window.dispatchEvent(new CustomEvent('ms:focus', { detail: p })); };
         var off = function () { window.dispatchEvent(new CustomEvent('ms:focus', { detail: null })); };
         b.addEventListener('pointerenter', on);
@@ -388,7 +419,7 @@
       canvas.height = Math.round(H * dpr);
       buildMask();
       var rn = $('rn');
-      if (rn) { rn.textContent = count.toLocaleString('it-IT'); }
+      if (rn) { rn.textContent = count.toLocaleString(tr('it-IT', 'en-US')); }
     }
 
     /* WebGL renderer */
@@ -919,9 +950,9 @@
 
   // Code shown in the "AI" panel: small, real pieces of the two products.
   var SNIPS = {
-    tasm2: [['c-com', '; TASM2 · conta da 10 a 1'], '\n', ['c-op', 'mov'], '  ', ['c-reg', 'cx'], ', ', ['c-num', '10'], '\n', 'ciclo:', '\n', '  ', ['c-op', 'dec'], '  ', ['c-reg', 'cx'], '\n', '  ', ['c-op', 'jnz'], '  ciclo', '\n', ['c-op', 'mov'], '  ', ['c-reg', 'ah'], ', ', ['c-num', '4Ch'], '\n', ['c-op', 'int'], '  ', ['c-num', '21h']],
-    tms2: [['c-com', '; TMS2 · contatore binario'], '\n', '(', ['c-st', '0'], ', ', ['c-sym', '1'], ', ', ['c-st', '0'], ', ', ['c-sym', '0'], ', <)', '\n', '(', ['c-st', '0'], ', ', ['c-sym', '0'], ', ', ['c-st', 'R'], ', ', ['c-sym', '1'], ', >)', '\n', '(', ['c-st', '0'], ', ', ['c-sym', '-'], ', ', ['c-st', 'R'], ', ', ['c-sym', '1'], ', >)', '\n', '(', ['c-st', 'R'], ', ', ['c-sym', '[01]'], ', ', ['c-st', 'R'], ', ', ['c-sym', '[01]'], ', >)', '\n', '(', ['c-st', 'R'], ', ', ['c-sym', '-'], ', ', ['c-st', '0'], ', ', ['c-sym', '-'], ', <)'],
-    next: [['c-com', '// in lavorazione'], '\n', ['c-red', '████ ██████'], ' = ', ['c-red', '███'], '\n', ['c-red', '██████'], '(', ['c-red', '████'], ') {', '\n', '  ', ['c-red', '███████ ████ ██'], '\n', '}']
+    tasm2: [['c-com', tr('; TASM2 · conta da 10 a 1', '; TASM2 · count from 10 to 1')], '\n', ['c-op', 'mov'], '  ', ['c-reg', 'cx'], ', ', ['c-num', '10'], '\n', tr('ciclo:', 'again:'), '\n', '  ', ['c-op', 'dec'], '  ', ['c-reg', 'cx'], '\n', '  ', ['c-op', 'jnz'], tr('  ciclo', '  again'), '\n', ['c-op', 'mov'], '  ', ['c-reg', 'ah'], ', ', ['c-num', '4Ch'], '\n', ['c-op', 'int'], '  ', ['c-num', '21h']],
+    tms2: [['c-com', tr('; TMS2 · contatore binario', '; TMS2 · binary counter')], '\n', '(', ['c-st', '0'], ', ', ['c-sym', '1'], ', ', ['c-st', '0'], ', ', ['c-sym', '0'], ', <)', '\n', '(', ['c-st', '0'], ', ', ['c-sym', '0'], ', ', ['c-st', 'R'], ', ', ['c-sym', '1'], ', >)', '\n', '(', ['c-st', '0'], ', ', ['c-sym', '-'], ', ', ['c-st', 'R'], ', ', ['c-sym', '1'], ', >)', '\n', '(', ['c-st', 'R'], ', ', ['c-sym', '[01]'], ', ', ['c-st', 'R'], ', ', ['c-sym', '[01]'], ', >)', '\n', '(', ['c-st', 'R'], ', ', ['c-sym', '-'], ', ', ['c-st', '0'], ', ', ['c-sym', '-'], ', <)'],
+    next: [['c-com', tr('// in lavorazione', '// in the works')], '\n', ['c-red', '████ ██████'], ' = ', ['c-red', '███'], '\n', ['c-red', '██████'], '(', ['c-red', '████'], ') {', '\n', '  ', ['c-red', '███████ ████ ██'], '\n', '}']
   };
   function renderCode(pre, parts, n) {
     pre.innerHTML = '';
@@ -943,9 +974,9 @@
       var hand = $('aiHand'), who = $('aiWho'), code = $('aiCode'), box = $('ai');
       if (!hand) { return; }
       var IDEAS = [
-        { who: 'TASM2', text: "Un simulatore per l'8086 dove si può tornare indietro di un'istruzione.", code: SNIPS.tasm2 },
-        { who: 'TMS2', text: 'Le quintuple come le scriviamo in classe, ma con il diagramma che si accende.', code: SNIPS.tms2 },
-        { who: 'Il prossimo', text: 'Questa per ora non te la diciamo.', code: SNIPS.next }
+        { who: 'TASM2', text: tr("Un simulatore per l'8086 dove si può tornare indietro di un'istruzione.", 'An 8086 simulator where you can step back one instruction.'), code: SNIPS.tasm2 },
+        { who: 'TMS2', text: tr('Le quintuple come le scriviamo in classe, ma con il diagramma che si accende.', 'Quintuples written the way we write them in class, with a diagram that lights up.'), code: SNIPS.tms2 },
+        { who: tr('Il prossimo', 'The next one'), text: tr('Questa per ora non te la diciamo.', "We're not telling you this one yet."), code: SNIPS.next }
       ];
       var i = 0, timer = 0, running = false;
       function still() { hand.textContent = IDEAS[0].text; who.textContent = IDEAS[0].who; renderCode(code, IDEAS[0].code, 9999); }
