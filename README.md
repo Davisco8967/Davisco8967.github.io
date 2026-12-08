@@ -51,6 +51,11 @@ assets/img/                immagini dei prodotti e anteprima per i social
 
 ## Pubblicazione
 
-Il sito si pubblica con GitHub Pages dalla cartella principale del ramo
-`main` (Impostazioni → Pages → *Deploy from a branch*). Il file `.nojekyll`
-serve a pubblicare i file così come sono.
+Il sito è pubblicato con GitHub Pages da questo repository, che si chiama
+`Davisco8967.github.io`: per questo è all'indirizzo
+https://davisco8967.github.io/. I siti dei prodotti restano dove sono, nei
+loro repository (`/tasm2/` e `/Turing-Machine-Simulator-2/`).
+
+Impostazioni di Pages: *Deploy from a branch*, ramo `main`, cartella
+`/ (root)`. Ogni modifica caricata su `main` va online da sola in un paio di
+minuti. Il file `.nojekyll` serve a pubblicare i file così come sono.
